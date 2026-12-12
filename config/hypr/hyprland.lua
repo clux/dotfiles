@@ -137,6 +137,25 @@ hl.animation({
     style = "slidevert",
 })
 
+hl.config({ ecosystem = { enforce_permissions = true } })
+hl.permission({ binary = "/usr/bin/grim", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "/usr/bin/swaylock", type = "screencopy", mode = "allow" })
+-- hl.permission({ binary = "/usr/bin/hyprland-share-picker", type = "input-capture", mode = "ask" })
+hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "*", type = "screencopy", mode = "ask" })
+hl.permission({ binary = "*", type = "plugin", mode = "ask" })
+hl.permission({ binary = ".*", type = "plugin", mode = "ask" })
+-- keyboard permissions are a bit too hard to manage atm;
+hl.permission("^brio-4k-stream-edition-consumer-control$", "keyboard", "allow")
+hl.permission("^corsair-corsair-nightsword-rgb-gaming-mouse-consumer-control$", "keyboard", "allow")
+hl.permission("^corsair-corsair-nightsword-rgb-gaming-mouse-keyboard$", "keyboard", "allow")
+hl.permission("^fnatic-gear-fnatic-gear-ministreak-keyboard$", "keyboard", "allow")
+hl.permission("^video-bus$", "keyboard", "allow")
+hl.permission("^power-button-1$", "keyboard", "allow")
+hl.permission("^power-button$", "keyboard", "allow")
+-- ask for others
+hl.permission({ binary = ".*", type = "keyboard", mode = "ask" })
+
 -- ---------------------------------------------------------
 -- RULES
 -- ---------------------------------------------------------
