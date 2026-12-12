@@ -469,6 +469,9 @@ jira-clean() {
 mem() {
   free -t | grep Mem | awk '{ printf("%3.1f%%\n", $3*100/$2)}'
 }
+huge() {
+  grep -R . /sys/kernel/mm/hugepages/hugepages-*/nr_hugepages && grep -R . /sys/kernel/mm/hugepages/hugepages-*/free_hugepages
+}
 disk() {
   # Total usage of currently mounted logical drives
   df -l --total -x tmpfs \
