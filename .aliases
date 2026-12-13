@@ -47,7 +47,7 @@ alias JQ='lq --input=json'
 
 # hyprland
 hde() {
-  hyprctl eval "hl.exec_cmd(\"$@\")"
+  hyprctl eval "hl.exec_cmd(\"$*\")"
 }
 
 # yabai
