@@ -157,9 +157,15 @@ alt-shift-l = ['join-with right', 'mode main']
 # Focus binds through hammerspoon
 # https://nikitabobko.github.io/AeroSpace/commands#focus
 
+# all terminals on workspace T, ideally only use one.
+# ghostty in particularly sucks at native tabs, so pin there avoids them from jumping
+# https://github.com/nikitabobko/AeroSpace/issues/68
 [[on-window-detected]]
 if.app-id = 'org.alacritty'
 run = 'move-node-to-workspace T'
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = ['layout floating', 'move-node-to-workspace T']
 
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
