@@ -5,6 +5,12 @@ default_layout "compact"
 show_startup_tips false
 show_release_notes false
 
+// no session persistence/serializtion - i don't use it
+on_force_close "quit"
+session_serialization false
+// zellij also keeps crashing on mac (for possibly session reasons)
+// https://github.com/zellij-org/zellij/issues/5423
+
 ui {
     pane_frames {
         hide_session_name true
