@@ -36,6 +36,9 @@ zz # initialize name for new tabs/panes
 # Key management via keychain
 
 key() {
+  if [[ "${OSTYPE}" =~ "darwin" ]]; then
+    export SSH_SK_PROVIDER=/usr/lib/ssh-keychain.dylib
+  fi
   local keys=()
   for k in "$@"; do
     case $k in
